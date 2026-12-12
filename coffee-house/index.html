@@ -120,6 +120,31 @@
       <span class="feature-side-label">A PLACE TO PAUSE</span>
     </section>
 
+
+    <section class="gallery-section section-wrap" id="gallery">
+      <div class="section-topline"><span>03 / THE ATMOSPHERE</span><span>DETAILS THAT MATTER</span></div>
+      <div class="section-heading"><div><p class="eyebrow">МЕСТО ДЛЯ СЕБЯ</p><h2>Почувствуй<br><em>атмосферу.</em></h2></div><p class="section-intro">Несколько кадров настроения MONO. Нажми на фотографию, чтобы рассмотреть её ближе.</p></div>
+      <div class="gallery-grid">
+        <button class="gallery-item gallery-large" type="button" aria-label="Увеличить фотографию кофейни"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=85" alt="Современная кофейня с деревянной мебелью" loading="lazy"><span>01 / THE SPACE ↗</span></button>
+        <button class="gallery-item" type="button" aria-label="Увеличить фотографию чашки кофе"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Кофе на столе" loading="lazy"><span>02 / THE RITUAL ↗</span></button>
+        <button class="gallery-item" type="button" aria-label="Увеличить фотографию бариста"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=85" alt="Работа бариста" loading="lazy"><span>03 / THE CRAFT ↗</span></button>
+      </div>
+    </section>
+    <dialog class="gallery-dialog" aria-label="Просмотр фотографии"><button class="dialog-close" type="button" aria-label="Закрыть">×</button><img src="" alt=""></dialog>
+
+    <section class="reviews-section">
+      <div class="section-wrap">
+        <div class="section-topline"><span>04 / KIND WORDS</span><span>DEMO REVIEWS</span></div>
+        <div class="reviews-heading"><div><p class="eyebrow">ВПЕЧАТЛЕНИЯ ГОСТЕЙ</p><h2>Тёплые слова.<br><em>Честный вкус.</em></h2></div><div class="review-controls"><span class="review-counter">01 / 03</span><button class="review-prev" type="button" aria-label="Предыдущий отзыв">←</button><button class="review-next" type="button" aria-label="Следующий отзыв">→</button></div></div>
+        <div class="reviews-stage">
+          <article class="review-card is-current"><div class="review-stars">★★★★★</div><blockquote>«Очень приятная атмосфера и кофе, который хочется пить не торопясь. Именно такое место иногда и нужно.»</blockquote><div class="review-author"><span>АМИНА</span><small>ДЕМО-ОТЗЫВ · ГОСТЬ MONO</small></div></article>
+          <article class="review-card"><div class="review-stars">★★★★★</div><blockquote>«Лаконичный интерьер, внимательное отношение к деталям и отличный капучино. Вернулся бы ещё.»</blockquote><div class="review-author"><span>МУХАММАД</span><small>ДЕМО-ОТЗЫВ · ГОСТЬ MONO</small></div></article>
+          <article class="review-card"><div class="review-stars">★★★★★</div><blockquote>«То самое место, где можно спокойно поработать, встретиться с друзьями или просто выдохнуть.»</blockquote><div class="review-author"><span>ЗАРА</span><small>ДЕМО-ОТЗЫВ · ГОСТЬ MONO</small></div></article>
+        </div>
+        <p class="reviews-note">Отзывы вымышлены и добавлены только для демонстрации интерфейса.</p>
+      </div>
+    </section>
+
     <section class="visit-section section-wrap" id="visit">
       <div class="section-topline"><span>04 / FIND YOUR MONO</span><span>WE'LL SAVE YOU A MOMENT</span></div>
       <div class="visit-content">
@@ -133,6 +158,16 @@
     </section>
   </main>
 
+
+  <button class="cart-open" type="button" aria-label="Открыть демонстрационный заказ">Заказ <span class="cart-count" hidden>0</span><b>↗</b></button>
+  <div class="cart-overlay"></div>
+  <aside class="cart-panel" aria-label="Демонстрационный заказ" aria-hidden="true">
+    <div class="cart-panel-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Твой <em>заказ.</em></h2></div><button class="cart-close" type="button" aria-label="Закрыть заказ">×</button></div>
+    <p class="cart-disclaimer">Демо-корзина: товары и суммы не отправляются в кофейню.</p>
+    <div class="cart-items"></div><p class="cart-empty">Пока здесь пусто. Добавь что-нибудь из меню.</p>
+    <div class="cart-summary"><span>Итого</span><strong class="cart-total">0 ₽</strong></div>
+    <button class="button button-gold order-demo" type="button">Проверить демо-заказ <span>↗</span></button>
+  </aside>
   <footer class="site-footer">
     <a class="logo" href="#home">MONO<span>.</span></a>
     <p>Меньше шума. Больше вкуса.</p>
