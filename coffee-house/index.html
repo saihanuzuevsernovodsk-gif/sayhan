@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="api-config.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -79,36 +80,37 @@
         <button class="filter-button" type="button" data-filter="cold" aria-pressed="false">Холодные</button>
         <button class="filter-button" type="button" data-filter="dessert" aria-pressed="false">Десерты</button>
       </div>
+      <p class="api-status" id="api-status" aria-live="polite">Меню загружено из демо-версии сайта. Сервер подключается отдельно.</p>
       <div class="menu-grid">
         <article class="menu-card" data-category="coffee">
           <div class="menu-card-image"><img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=85" alt="Капучино с молочной пеной" loading="lazy"><span class="menu-number">01</span></div>
           <div class="menu-card-info"><div><h3>Капучино</h3><p>Эспрессо · молоко · бархатная пена</p></div><strong>220 ₽</strong></div>
-          <button class="add-to-cart" type="button" data-name="Капучино" data-price="220">Добавить в заказ +</button>
+          <button class="add-to-cart" type="button" data-product-id="cappuccino" data-name="Капучино" data-price="220">Добавить в заказ +</button>
         </article>
         <article class="menu-card" data-category="coffee">
           <div class="menu-card-image"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85" alt="Чёрный американо" loading="lazy"><span class="menu-number">02</span></div>
           <div class="menu-card-info"><div><h3>Американо</h3><p>Эспрессо · горячая вода</p></div><strong>170 ₽</strong></div>
-          <button class="add-to-cart" type="button" data-name="Американо" data-price="170">Добавить в заказ +</button>
+          <button class="add-to-cart" type="button" data-product-id="americano" data-name="Американо" data-price="170">Добавить в заказ +</button>
         </article>
         <article class="menu-card" data-category="coffee">
           <div class="menu-card-image"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" alt="Латте в керамической чашке" loading="lazy"><span class="menu-number">03</span></div>
           <div class="menu-card-info"><div><h3>Латте</h3><p>Эспрессо · молоко · мягкий вкус</p></div><strong>240 ₽</strong></div>
-          <button class="add-to-cart" type="button" data-name="Латте" data-price="240">Добавить в заказ +</button>
+          <button class="add-to-cart" type="button" data-product-id="latte" data-name="Латте" data-price="240">Добавить в заказ +</button>
         </article>
         <article class="menu-card" data-category="cold">
           <div class="menu-card-image"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85" alt="Холодный кофейный напиток со льдом" loading="lazy"><span class="menu-number">04</span></div>
           <div class="menu-card-info"><div><h3>Айс-латте</h3><p>Эспрессо · холодное молоко · лёд</p></div><strong>260 ₽</strong></div>
-          <button class="add-to-cart" type="button" data-name="Айс-латте" data-price="260">Добавить в заказ +</button>
+          <button class="add-to-cart" type="button" data-product-id="iced-latte" data-name="Айс-латте" data-price="260">Добавить в заказ +</button>
         </article>
         <article class="menu-card" data-category="dessert">
           <div class="menu-card-image"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Шоколадный десерт" loading="lazy"><span class="menu-number">05</span></div>
           <div class="menu-card-info"><div><h3>Шоколадный торт</h3><p>Насыщенный шоколад · нежный крем</p></div><strong>290 ₽</strong></div>
-          <button class="add-to-cart" type="button" data-name="Шоколадный торт" data-price="290">Добавить в заказ +</button>
+          <button class="add-to-cart" type="button" data-product-id="chocolate-cake" data-name="Шоколадный торт" data-price="290">Добавить в заказ +</button>
         </article>
         <article class="menu-card" data-category="dessert">
           <div class="menu-card-image"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85" alt="Десерт с кремом и ягодами" loading="lazy"><span class="menu-number">06</span></div>
           <div class="menu-card-info"><div><h3>Чизкейк</h3><p>Сливочный сыр · песочная основа</p></div><strong>270 ₽</strong></div>
-          <button class="add-to-cart" type="button" data-name="Чизкейк" data-price="270">Добавить в заказ +</button>
+          <button class="add-to-cart" type="button" data-product-id="cheesecake" data-name="Чизкейк" data-price="270">Добавить в заказ +</button>
         </article>
       </div>
       <p class="menu-note"><span>*</span> Демонстрационное меню: позиции и цены необходимо согласовать с реальным заведением.</p>
@@ -169,10 +171,10 @@
   <div class="cart-overlay"></div>
   <aside class="cart-panel" aria-label="Демонстрационный заказ" aria-hidden="true">
     <div class="cart-panel-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Твой <em>заказ.</em></h2></div><button class="cart-close" type="button" aria-label="Закрыть заказ">×</button></div>
-    <p class="cart-disclaimer">Демо-корзина: товары и суммы не отправляются в кофейню.</p>
+    <p class="cart-disclaimer">Демо-заказ отправляется на учебный сервер. Оплата и реальная обработка не подключены.</p>
     <div class="cart-items"></div><p class="cart-empty">Пока здесь пусто. Добавь что-нибудь из меню.</p>
     <div class="cart-summary"><span>Итого</span><strong class="cart-total">0 ₽</strong></div>
-    <button class="button button-gold order-demo" type="button">Проверить демо-заказ <span>↗</span></button>
+    <button class="button button-gold order-demo" type="button">Отправить заказ на сервер <span>↗</span></button>
   </aside>
   <footer class="site-footer">
     <a class="logo" href="#home">MONO<span>.</span></a>
