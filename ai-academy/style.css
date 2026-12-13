@@ -49,3 +49,13 @@
  .course-facts{gap:20px}
 }
 .account-link{font-size:11px;color:#c9c1d9;white-space:nowrap}.account-link span{color:var(--purple);margin-left:4px}.account-link:hover{color:#fff}@media(max-width:700px){.account-link{display:none}}
+
+
+/* Real course photography */
+.course-visual{isolation:isolate;background:#111118}
+.course-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.78;filter:saturate(.78) contrast(1.06);transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .65s}
+.course-visual:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,13,.66),rgba(8,8,13,.08) 78%),linear-gradient(0deg,rgba(8,8,13,.45),transparent 48%);pointer-events:none}
+.course-card:hover .course-photo{transform:scale(1.055);filter:saturate(.95) contrast(1.08)}
+.course-visual .visual-tag{color:#fff;text-shadow:0 2px 12px #000b}
+.course-visual .visual-index{color:#eee9f8;text-shadow:0 2px 12px #000b}
+@media(max-width:700px){.course-visual{height:215px}.course-photo{opacity:.82}}
