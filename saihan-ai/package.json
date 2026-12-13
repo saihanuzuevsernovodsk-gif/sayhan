@@ -1,0 +1,20 @@
+{
+  "name": "saihan-ai-telegram-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SAIHAN AI personal assistant for Telegram",
+  "type": "module",
+  "main": "src/bot.js",
+  "scripts": {
+    "start": "node src/bot.js",
+    "dev": "node --watch src/bot.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "dotenv": "^17.2.3",
+    "grammy": "^1.39.0"
+  }
+}
