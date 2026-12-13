@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: mono-coffee-api
+    runtime: node
+    plan: free
+    rootDir: coffee-house/server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: https://saihanuzuevsernovodsk-gif.github.io
