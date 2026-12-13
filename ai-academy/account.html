@@ -5,21 +5,35 @@
 <title>Личный кабинет — NEURAL ACADEMY</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="account.css"><script src="account.js" defer></script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="account.css">
+<script src="api-config.js"></script><script src="account.js" defer></script>
 </head>
 <body class="account-page">
 <div class="noise" aria-hidden="true"></div>
 <header class="course-detail-header"><a class="brand" href="index.html"><span class="brand-mark">N<span>✳</span></span><span class="brand-name">NEURAL<span>ACADEMY</span></span></a><a class="back-link" href="index.html">← На главную</a></header>
 <main class="account-wrap">
-<section class="account-welcome"><div><div class="eyebrow">STUDENT SPACE / ЛИЧНЫЙ КАБИНЕТ</div><h1>Твоя учебная<br><span>территория.</span></h1><p>Продолжай обучение, отслеживай прогресс и возвращайся к материалам.</p></div><div class="welcome-orbit">N<span>✳</span></div></section>
+<section class="account-welcome"><div><div class="eyebrow">STUDENT SPACE / ЛИЧНЫЙ КАБИНЕТ</div><h1>Твоя учебная<br><span>территория.</span></h1><p>Войди в аккаунт, чтобы сохранять прогресс и пользоваться кабинетом с разных устройств.</p></div><div class="welcome-orbit">N<span>✳</span></div></section>
+<div class="account-status" id="statusMessage" role="status">Подключаемся к серверу…</div>
+<section class="auth-panel" id="authPanel">
+<div class="auth-tabs"><button type="button" class="auth-tab active" data-mode="login">Войти</button><button type="button" class="auth-tab" data-mode="register">Создать аккаунт</button></div>
+<form id="authForm" novalidate>
+<label>Имя <input id="authName" name="name" autocomplete="name" maxlength="60" placeholder="Как к тебе обращаться" hidden></label>
+<label>Email <input id="authEmail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
+<label>Пароль <input id="authPassword" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72" placeholder="Минимум 8 символов"></label>
+<button class="button button-primary auth-submit" id="authSubmit" type="submit">Войти <span>↗</span></button>
+<p class="auth-hint">Не используй пароль от почты или других важных сервисов. Пароль аккаунта хранится на сервере в виде криптографического хеша.</p>
+</form>
+</section>
+<section class="account-content" id="accountContent" hidden>
 <section class="account-stats" aria-label="Статистика обучения">
-<div class="stat-card"><small>МОИ КУРСЫ</small><strong id="courseCount">2</strong><span>доступно в демо-профиле</span></div>
-<div class="stat-card"><small>ЗАВЕРШЕНО УРОКОВ</small><strong id="lessonCount">1</strong><span>из 8 демонстрационных</span></div>
-<div class="stat-card"><small>ОБЩИЙ ПРОГРЕСС</small><strong id="overallProgress">13%</strong><span>по активным курсам</span></div>
+<div class="stat-card"><small>МОИ КУРСЫ</small><strong id="courseCount">0</strong><span>доступно в аккаунте</span></div>
+<div class="stat-card"><small>ЗАВЕРШЕНО УРОКОВ</small><strong id="lessonCount">0</strong><span>по доступным курсам</span></div>
+<div class="stat-card"><small>ОБЩИЙ ПРОГРЕСС</small><strong id="overallProgress">0%</strong><span>по активным курсам</span></div>
 </section>
 <section class="account-section"><div class="section-heading"><div><div class="eyebrow">01 — ОБУЧЕНИЕ</div><h2>Мои курсы</h2></div><a class="text-link" href="index.html#courses">Каталог курсов ↗</a></div><div class="enrolled-grid" id="enrolledCourses"></div></section>
-<section class="account-section"><div class="section-heading"><div><div class="eyebrow">02 — ПРОФИЛЬ</div><h2>Настройки ученика</h2></div></div><div class="profile-panel"><div class="profile-avatar">NA</div><div class="profile-copy"><strong>Демо-студент</strong><span>Учебный профиль NEURAL ACADEMY</span><small>Это демонстрационные данные. Реальная регистрация пока не подключена.</small></div><button class="outline-button" id="resetProgress">Сбросить прогресс</button></div></section>
-<section class="account-note"><span>ВАЖНО</span><p>Сейчас это демонстрационный личный кабинет: прогресс хранится только в памяти браузера этого устройства. Аккаунты, безопасный вход, синхронизация между устройствами и база данных ещё не подключены. Не вводи здесь настоящие пароли или личные данные.</p></section>
+<section class="account-section"><div class="section-heading"><div><div class="eyebrow">02 — ПРОФИЛЬ</div><h2>Настройки ученика</h2></div></div><div class="profile-panel"><div class="profile-avatar">NA</div><div class="profile-copy"><strong id="profileName">Ученик</strong><span id="profileEmail"></span><small>Аккаунт NEURAL ACADEMY</small></div><button class="outline-button" id="logoutButton" type="button">Выйти</button></div></section>
+</section>
+<section class="account-note"><span>ИНФОРМАЦИЯ</span><p>Регистрация и вход работают через сервер. Прогресс синхронизируется с базой данных. Доступ к платным курсам и приём платежей пока не подключены: курсы появятся в кабинете после отдельной настройки выдачи доступа.</p></section>
 </main>
-<footer class="site-footer"><div class="section-wrap footer-bottom"><span>© <span id="year"></span> NEURAL ACADEMY. ДЕМО-ПРОЕКТ.</span><a href="index.html">На главную ↑</a></div></footer>
+<footer class="site-footer"><div class="section-wrap footer-bottom"><span>© <span id="year"></span> NEURAL ACADEMY.</span><a href="index.html">На главную ↑</a></div></footer>
 </body></html>
