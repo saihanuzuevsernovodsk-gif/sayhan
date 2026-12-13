@@ -21,8 +21,10 @@ const pool = new Pool({
   idleTimeoutMillis: 30000
 });
 const allowedCourses = {
-  "ai-start": ["Как устроен искусственный интеллект", "Первый диалог с AI", "Структура сильного промпта", "Проверка и улучшение ответа"],
-  "ai-code": ["Из чего состоит веб-сайт", "HTML: структура страницы", "CSS: оформление интерфейса", "JavaScript: интерактивность"]
+  "ai-start": ["Знакомство с искусственным интеллектом", "Основы промптинга", "AI в повседневных задачах", "Практический мини-проект"],
+  "ai-visual": ["Визуальный язык", "Промпты для изображений", "Итерации и редактирование", "Итоговая серия"],
+  "ai-code": ["Как работает веб", "Постановка задач для AI", "Создание интерфейса", "Отладка и улучшение", "Git и GitHub", "Публикация проекта"],
+  "ai-auto": ["Основы автоматизации", "Карта рабочего процесса", "AI внутри процесса", "Сборка и тестирование"]
 };
 app.disable("x-powered-by");
 app.use(helmet());
@@ -48,12 +50,18 @@ async function initDb() {
     CREATE TABLE IF NOT EXISTS academy_progress (
       user_id BIGINT NOT NULL REFERENCES academy_users(id) ON DELETE CASCADE,
       course_id VARCHAR(40) NOT NULL,
-      lesson_index SMALLINT NOT NULL CHECK (lesson_index >= 0 AND lesson_index < 4),
+      lesson_index SMALLINT NOT NULL CHECK (lesson_index >= 0 AND lesson_index < 6),
       completed BOOLEAN NOT NULL DEFAULT FALSE,
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       PRIMARY KEY (user_id, course_id, lesson_index),
       FOREIGN KEY (user_id, course_id) REFERENCES academy_enrollments(user_id, course_id) ON DELETE CASCADE
     );
+  `);
+  // Миграция старого ограничения: курс разработки содержит 6 модулей.
+  await pool.query(`
+    ALTER TABLE academy_progress DROP CONSTRAINT IF EXISTS academy_progress_lesson_index_check;
+    ALTER TABLE academy_progress ADD CONSTRAINT academy_progress_lesson_index_check
+      CHECK (lesson_index >= 0 AND lesson_index < 6);
   `);
 }
 function makeToken(user) {
