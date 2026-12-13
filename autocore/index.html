@@ -43,7 +43,7 @@
       <div class="toolbar">
         <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Поиск по марке или модели..."></label>
         <select id="brandFilter" aria-label="Марка"><option value="">Все марки</option></select>
-        <select id="typeFilter" aria-label="Тип кузова"><option value="">Любой кузов</option><option>Седан</option><option>Кроссовер</option><option>Купе</option><option>Внедорожник</option><option>Хэтчбек</option></select>
+        <select id="typeFilter" aria-label="Тип кузова"><option value="">Любой кузов</option><option>Седан</option><option>Кроссовер</option><option>Купе</option><option>Внедорожник</option><option>Хэтчбек</option><option>Универсал</option></select>
         <select id="sortFilter" aria-label="Сортировка"><option value="popular">Сначала популярные</option><option value="power">По мощности</option><option value="year">По году</option></select>
       </div>
       <div class="results-line"><span id="resultsCount">6 автомобилей</span><span>КАТАЛОГ / 2026</span></div>
@@ -69,6 +69,7 @@
       <div class="about-meta"><span>AUTOCORE © 2026</span><span>СОЗДАНО ДЛЯ ТЕХ, КТО ЛЮБИТ АВТОМОБИЛИ</span></div>
     </section>
   </main>
-  <footer><a class="brand" href="#"><span class="brand-mark">A</span><span>AUTO<span class="muted">CORE</span></span></a><span>Каталог автомобилей · 2026</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Наверх ↑</a></footer>
+  <dialog class="car-dialog" id="carDialog" aria-labelledby="dialogTitle"><button class="dialog-close" id="dialogClose" aria-label="Закрыть">×</button><p class="eyebrow">КАРТОЧКА АВТОМОБИЛЯ</p><h2 id="dialogTitle">Автомобиль</h2><div class="dialog-specs" id="dialogSpecs"></div></dialog>
+  <footer><a class="brand" href="#"><span class="brand-mark">A</span><span>AUTO<span class="muted">CORE</span></span></a><span>Каталог автомобилей · 2026</span><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Наверх ↑</a></footer>
 </body>
 </html>
