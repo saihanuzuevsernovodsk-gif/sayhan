@@ -17,6 +17,7 @@ services:
     name: neural-academy-api
     runtime: node
     plan: free
+    region: frankfurt
     rootDir: ai-academy/server
     buildCommand: npm install
     startCommand: npm start
@@ -27,6 +28,15 @@ services:
       - key: FRONTEND_ORIGIN
         value: https://saihanuzuevsernovodsk-gif.github.io
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: neural-academy-db
+          property: connectionString
       - key: JWT_SECRET
         generateValue: true
+
+databases:
+  - name: neural-academy-db
+    plan: free
+    region: frankfurt
+    databaseName: neural_academy
+    user: neural_academy_user
