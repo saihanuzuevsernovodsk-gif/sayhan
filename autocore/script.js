@@ -13,6 +13,9 @@ const type=document.querySelector("#typeFilter");
 const sort=document.querySelector("#sortFilter");
 const count=document.querySelector("#resultsCount");
 const empty=document.querySelector("#emptyState");
+const dialog=document.querySelector("#carDialog");
+const dialogTitle=document.querySelector("#dialogTitle");
+const dialogSpecs=document.querySelector("#dialogSpecs");
 [...new Set(cars.map(car=>car.brand))].sort().forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;brand.append(option)});
 function render(){
   const query=search.value.trim().toLowerCase();
@@ -30,5 +33,7 @@ function render(){
 }
 [search,brand,type,sort].forEach(el=>el.addEventListener(el===search?"input":"change",render));
 document.querySelectorAll(".brand-list button").forEach(button=>button.addEventListener("click",()=>{brand.value=button.dataset.brand;document.querySelector("#catalog").scrollIntoView({behavior:"smooth"});render()}));
-grid.addEventListener("click",event=>{const button=event.target.closest("[data-model]");if(button)alert("Подробная страница модели «"+button.dataset.model+"» будет добавлена в следующем этапе.")});
+grid.addEventListener("click",event=>{const button=event.target.closest("[data-model]");if(!button)return;const car=cars.find(item=>item.brand+" "+item.model===button.dataset.model);if(!car)return;dialogTitle.textContent=car.brand+" "+car.model;const details=[["Год выпуска",car.year],["Мощность",car.power+" л.с."],["Двигатель",car.engine],["Тип кузова",car.type],["Привод",car.drive],["Марка",car.brand]];dialogSpecs.innerHTML=details.map(([label,value])=>"<div class=\"dialog-spec\"><strong>"+value+"</strong><span>"+label.toUpperCase()+"</span></div>").join("");dialog.showModal()});
+document.querySelector("#dialogClose").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close()});
 render();
