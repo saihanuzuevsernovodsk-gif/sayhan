@@ -2,7 +2,9 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { randomUUID } from "node:crypto";
-import menu from "./menu.json" with { type: "json" };
+import { readFileSync } from "node:fs";
+
+const menu = JSON.parse(readFileSync(new URL("./menu.json", import.meta.url), "utf8"));
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
