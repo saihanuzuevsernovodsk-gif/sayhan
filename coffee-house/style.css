@@ -267,3 +267,6 @@ body.panel-open { overflow:hidden; }
   .reviews-stage { min-height:300px; }
   .review-author { align-items:flex-start;flex-direction:column;gap:8px; }
 }
+
+.api-status { margin:-12px 0 24px; color:#81776d; font-size:9px; line-height:1.6; }
+.order-demo:disabled { opacity:.55; cursor:wait; }
