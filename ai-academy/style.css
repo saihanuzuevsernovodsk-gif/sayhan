@@ -48,3 +48,4 @@
  .course-cta .button{width:100%}
  .course-facts{gap:20px}
 }
+.account-link{font-size:11px;color:#c9c1d9;white-space:nowrap}.account-link span{color:var(--purple);margin-left:4px}.account-link:hover{color:#fff}@media(max-width:700px){.account-link{display:none}}
