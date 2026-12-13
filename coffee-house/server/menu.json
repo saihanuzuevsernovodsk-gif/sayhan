@@ -1,0 +1,44 @@
+[
+  {
+    "id": "cappuccino",
+    "name": "Капучино",
+    "description": "Эспрессо · молоко · бархатная пена",
+    "category": "coffee",
+    "price": 220
+  },
+  {
+    "id": "americano",
+    "name": "Американо",
+    "description": "Эспрессо · горячая вода",
+    "category": "coffee",
+    "price": 170
+  },
+  {
+    "id": "latte",
+    "name": "Латте",
+    "description": "Эспрессо · молоко · мягкий вкус",
+    "category": "coffee",
+    "price": 240
+  },
+  {
+    "id": "iced-latte",
+    "name": "Айс-латте",
+    "description": "Эспрессо · холодное молоко · лёд",
+    "category": "cold",
+    "price": 260
+  },
+  {
+    "id": "chocolate-cake",
+    "name": "Шоколадный торт",
+    "description": "Насыщенный шоколад · нежный крем",
+    "category": "dessert",
+    "price": 290
+  },
+  {
+    "id": "cheesecake",
+    "name": "Чизкейк",
+    "description": "Сливочный сыр · песочная основа",
+    "category": "dessert",
+    "price": 270
+  }
+]
